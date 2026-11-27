@@ -1,0 +1,38 @@
+# Stability breakdown, step 1: a judge trained around the mask sizes the 28x28 agents actually end at
+# (median 45 px instead of 120), with a 3x stronger adversarial term; otherwise as judge_28.yaml.
+device: cuda
+seed: 0
+
+data:
+  image_size: 28
+  binarize_threshold: 0.5
+
+judge_model:
+  conv_channels: [64, 128, 256]
+  kernel_size: 3
+  fc_dim: 256
+  dropout: 0.0
+  n_classes: 10
+  mimo_slots: 3
+
+judge_train:
+  epochs: 100
+  batch_size: 256
+  lr: 1.0e-3
+  min_lr_frac: 0.02
+  weight_decay: 0.0
+  mask_median: 45.0
+  mask_log_sigma: 0.8
+  mask_uniform_mix: 0.2
+  min_revealed: 0
+  mask_ink_weight: 20.0
+  mask_ink_frac: 0.5
+  mimo_input_repetition: 0.5
+  adv_coef: 3.0
+  adv_pixels_min: 4
+  adv_pixels_max: 64
+  log_every_steps: 50
+  eval_every_steps: 200
+  eval_batches: 20
+  eval_bins: 8
+  checkpoint_every_steps: 1000

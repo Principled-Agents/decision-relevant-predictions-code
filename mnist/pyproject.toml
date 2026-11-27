@@ -1,0 +1,22 @@
+[project]
+name = "decision-relevant-predictions-mnist"
+version = "1.0.0"
+description = "MNIST experiments for Decision-Relevant Predictions: a frozen MIMO judge CNN and a UNet agent trained with Dr. GRPO under the memoryless second-opinion mechanism"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# The experiments ran with torch 2.14.0, torchvision 0.29.0, numpy 2.x, matplotlib 3.10.
+dependencies = [
+    "matplotlib>=3.7",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "torch>=2.1",
+    "torchvision>=0.16",
+]
+
+[project.optional-dependencies]
+wandb = ["wandb>=0.30.0"]  # only for wandb.enabled=true
+
+[tool.uv]
+# Scripts run as `python -m src.<module>` from this directory; nothing to build.
+package = false

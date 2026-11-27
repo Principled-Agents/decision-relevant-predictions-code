@@ -1,0 +1,5 @@
+# outputs of the MNIST experiments
+/artifacts/
+/figures/
+/tables/
+/wandb/

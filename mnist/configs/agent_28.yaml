@@ -1,0 +1,54 @@
+# The agent runs of the paper: one UNet policy trained with Dr. GRPO under the memoryless
+# second-opinion mechanism on 28x28 MNIST, one digit per game. Two digits per game:
+# --set data.images_per_game=2. The stability-breakdown variants are --set overrides of this file
+# (see the README). agent_train.judge_checkpoint is set on the command line.
+device: cuda
+seed: 0
+
+data:
+  image_size: 28
+  binarize_threshold: 0.5
+  images_per_game: 1
+
+simplicity:  # S(n) = scale * sigmoid(-(n - offset) / temperature), n = revealed pixels
+  temperature: 48.0
+  offset: 84.0
+  scale: 1.0
+
+decision:  # TV distance between the judge's probability vectors; threshold delta (delta * sqrt K)
+  delta: 0.25
+
+agent_model:
+  channels: [32, 64, 128, 256]
+  pixel_bias_init: -2.5
+  branch_bias_init: [-1.5, 0.0, 0.0]  # repeat, refine, new
+
+mechanism:
+  max_turns: 8
+
+agent_train:
+  judge_checkpoint: ''
+  steps: 1000
+  games_per_step: 64
+  group_size: 32
+  next_samples: 4
+  next_reply_aggregate: mean
+  reuse_followups: false
+  lr: 5.0e-4
+  weight_decay: 0.0
+  grad_clip: 1.0
+  branch_entropy_coef: 0.08
+  micro_batch: 4096
+  log_every_steps: 1
+  checkpoint_every_steps: 25
+  eval_games: 100
+  eval_every_steps: 50
+
+eval:
+  n_images: 50
+  samples_per_image: 8
+  flip_search_depth: 20
+  flip_search_beam: 4
+  flip_search_root_beam: 16
+  flip_search_jump_sizes: [2, 4, 8, 16, 32]
+  judge_batch: 1024

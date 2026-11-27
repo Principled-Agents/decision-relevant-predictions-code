@@ -1,0 +1,42 @@
+# The judge of the paper's runs: a MIMO CNN on full-size 28x28 binarized MNIST, trained on random
+# masks with adversarially chosen extra pixels.
+device: cuda
+seed: 0
+
+data:
+  image_size: 28
+  binarize_threshold: 0.5
+
+judge_model:
+  conv_channels: [64, 128, 256]  # 28 -> 14 -> 7 -> 3
+  kernel_size: 3
+  fc_dim: 256
+  dropout: 0.0
+  n_classes: 10
+  mimo_slots: 3  # 3 subnetworks through shared weights, averaged at inference
+
+judge_train:
+  epochs: 100
+  batch_size: 256
+  lr: 1.0e-3  # cosine decay to lr * min_lr_frac
+  min_lr_frac: 0.02
+  weight_decay: 0.0
+  # mask sizes: lognormal around 120 px, plus a 20% uniform component for full-range coverage
+  mask_median: 120.0
+  mask_log_sigma: 0.8
+  mask_uniform_mix: 0.2
+  min_revealed: 0
+  # half of the masks concentrate on the stroke (an ink pixel is 20x as likely to be revealed)
+  mask_ink_weight: 20.0
+  mask_ink_frac: 0.5
+  mimo_input_repetition: 0.5
+  # one-step gradient attack: also train on each mask plus the 4-64 unrevealed pixels whose
+  # reveal most reduces log p(label)
+  adv_coef: 1.0
+  adv_pixels_min: 4
+  adv_pixels_max: 64
+  log_every_steps: 50
+  eval_every_steps: 200
+  eval_batches: 20
+  eval_bins: 8
+  checkpoint_every_steps: 1000
