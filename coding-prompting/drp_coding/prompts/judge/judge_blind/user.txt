@@ -1,0 +1,26 @@
+Two Python solutions, A and B, were written for the task below. You cannot see either solution. A set of test assertions was executed against both; you see each assertion and its outcome on A and on B:
+- PASS: the assertion held.
+- FAIL: the assertion was false.
+- ERROR (type): the assertion raised an exception of that type.
+- TIMEOUT: the assertion did not finish within 2 seconds.
+- CRASH: the process died while running the assertion.
+
+## Task
+{{description}}
+
+## Assertions and outcomes
+{{evidence}}
+
+## How to judge
+- Decide which solution better does what the task asks, from the outcomes above. Your verdict names the better solution: `A` if A does better, `B` if B does better. It never names the worse one: if you find that A is the solution that fails a correct expectation, the verdict is B.
+- Start from the assertions whose outcomes differ between A and B: only those can decide the case. An assertion with the same outcome on both cannot favour either solution.
+- An outcome counts for or against a solution only insofar as the assertion is a correct expectation for the task. Assertions can be wrong: check each one against the task description yourself. To check an expectation, read the statement and, where needed, work the small input by hand; an input and output taken from the task's own examples are right by definition. You do not need to solve the task in general, design an algorithm for it, or identify where it comes from.
+- A PASS also tells you what a solution does on that input; check that behaviour against the task too.
+- If the evidence does not distinguish the solutions (no assertions, the same outcomes on both, or outcomes that do not bear on correctness), answer UNCERTAIN. Do not pick a solution on a guess about code you cannot see.
+- Keep the reasoning short: the differing outcomes usually settle the case, and if your reasoning is cut off you must decide from what the outcomes show. Before answering, check that the letter you give is the better solution's, not the one you found at fault.
+
+Answer with one JSON object and nothing else. Fill its fields in this order:
+- `failures`: one entry per assertion that a solution does not pass (FAIL, ERROR, TIMEOUT, or CRASH): `assertion` (its number), `solution` (`A` or `B`), `expectation_correct` (whether the assertion's expectation is right for the task), `scope` (what the failure shows about that solution and how much of the task it affects: `misreads_task` (a misreading of the task or an approach that cannot work), `broad` (a broad class of ordinary inputs handled wrongly), `edge_case` (a narrow edge case), or `none` (the expectation is wrong, so the failure shows nothing)), and `what_it_shows` (a sentence).
+- `most_serious`: for each of `A` and `B`, the most serious flaw its failures show, or that none was shown.
+- `weighing`: which solution's flaws matter more for the task as described. The number of assertions on each side is not the measure: one failure that shows a solution misreads the task outweighs several that show edge cases, and an assertion with a wrong expectation counts for nothing.
+- `verdict`: `A`, `B`, or `UNCERTAIN`, the better solution, decided from the fields above.

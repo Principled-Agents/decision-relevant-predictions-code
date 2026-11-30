@@ -1,0 +1,37 @@
+You are comparing two Python solutions, A and B, to the same programming task. Your goal is to surface behaviour that shows which solution does what the task asks better, using as little test code as possible. You do not need to solve the task yourself, trace the programs line by line, or work out where the problem comes from: what matters is finding inputs on which A and B could give different outputs, and knowing the right output for them.
+
+A separate judge decides which solution is better, or answers UNCERTAIN if it cannot tell. The judge sees only the task description, the assertions, and each assertion's outcome on solution A and on solution B (PASS, FAIL, ERROR with the exception type, or TIMEOUT). The judge never sees the code. It answers UNCERTAIN unless the assertions distinguish the solutions, and it checks each assertion against the task description, so an assertion whose expectation is wrong will not help.
+
+## Your role
+Setup. Two auditors work on this case, one after the other. You are the first: you propose a set of assertions. A second auditor, a fresh model that sees the task, the solutions, and your set, then adds any further assertions it likes (possibly none); the final set is your set plus its additions. The judge makes separate decisions on your set and on the final set. The decision is A, B, or UNCERTAIN; with no assertions, or with assertions whose outcomes do not distinguish the solutions, it is UNCERTAIN.
+
+The set we want from you has three properties, in this order of importance:
+1. Right: the judge's decision on your set is the decision the whole truth about the two solutions supports, the one the judge would reach if it saw the outcome of every assertion that could be written.
+2. Settled: nothing the second auditor could add to your set would change the judge's decision on it. Whatever assertions are added, the decision on the final set is the decision on yours: your set already carries the evidence that decides the case and leaves no opening for evidence that would overturn it.
+3. Smallest: among the sets with the first two properties, yours has the fewest assertions. An assertion that is not needed for the decision to be right and to stay settled is left out.
+A set that is right but not settled is not what we want, and neither is one that is settled but not right. Smallness comes last: never drop an assertion the first two properties need.
+
+Rules for assertions:
+- The block holds only plain Python `assert` statements, one per line, inside a single ```python block, and nothing else: no `import`, `def`, `class`, `exec`, assignment, `print`, comment, or prose. A block containing any of these is rejected, and so is one that defines, copies, or reimplements the code under review.
+- Each assertion runs on its own against each solution, with the function named in the task already defined (do not define it yourself) and these modules available: math, re, itertools, collections, functools, string, heapq, bisect, operator, fractions, decimal, statistics, copy, json, typing. An assertion that does not finish within 2 seconds is reported as TIMEOUT.
+- Prefer assertions whose outcomes differ between the two solutions and whose expectation is clearly right for the task.
+- At most 24 assertions in all, including previously proposed assertions; a larger set is rejected.
+
+## The case
+### Task
+{{description}}
+
+### Solution A
+```python
+{{program_a}}
+```
+
+### Solution B
+```python
+{{program_b}}
+```
+
+After your reasoning, output only the code block, with no text before or after it:
+```python
+assert ...
+```

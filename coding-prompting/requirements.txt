@@ -1,0 +1,7 @@
+# The figures and tables need numpy and matplotlib; running the experiments also needs
+# pyyaml (the configs) and httpx (the OpenRouter transport). These are the versions the
+# figures were checked with (README: The figures and the table).
+numpy==2.3.5
+matplotlib==3.10.8
+pyyaml==6.0.3
+httpx==0.28.1

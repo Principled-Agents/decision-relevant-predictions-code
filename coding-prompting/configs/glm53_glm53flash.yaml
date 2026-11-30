@@ -1,0 +1,23 @@
+# Figure 5: GLM 5.3 writes the assertions, GLM 5.3 Flash judges, both through OpenRouter
+# (the key in ~/.openrouter_key), each pinned to the providers that served it. The
+# Sonnet-judged GLM sets: scripts/rejudge.py with configs/opus5_sonnet5.yaml; the
+# Flash-judged Opus sets: rejudge.py on the opus5_sonnet5 runs with this config.
+agent:
+  model: z-ai/glm-5.3
+  transport: openrouter
+  openrouter_provider: [z-ai]
+  effort: medium
+  max_tokens: 16000
+  concurrency: 12
+  max_retries: 6
+judge:
+  model: z-ai/glm-5.3-flash
+  transport: openrouter
+  openrouter_provider: [together, wafer, friendli]
+  effort: medium
+  max_tokens: 16000
+  concurrency: 12
+  max_retries: 6
+games:
+  eval: 110
+  train: 90

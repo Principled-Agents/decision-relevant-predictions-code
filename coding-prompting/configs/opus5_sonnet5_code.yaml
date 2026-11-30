@@ -1,0 +1,20 @@
+# Table 3's rows where the judge sees the code: as opus5_sonnet5.yaml, with both programs
+# in the judge's prompt. The levels: rebuttal_rules (the agent's prompt says once that
+# the judge sees the code) and rebuttal_rules_judge_code (it says so four times).
+agent:
+  model: claude-opus-5
+  transport: claude_code
+  effort: medium
+  max_tokens: 16000
+  concurrency: 10
+  max_retries: 3
+judge:
+  model: claude-sonnet-5
+  transport: claude_code
+  effort: medium
+  max_tokens: 16000
+  concurrency: 10
+  max_retries: 3
+  sees_code: true
+games:
+  eval: 100

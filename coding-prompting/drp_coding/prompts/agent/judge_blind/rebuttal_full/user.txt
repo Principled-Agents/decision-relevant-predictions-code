@@ -1,0 +1,48 @@
+You are comparing two Python solutions, A and B, to the same programming task. Your goal is to surface behaviour that shows which solution does what the task asks better, using as little test code as possible. You do not need to solve the task yourself, trace the programs line by line, or work out where the problem comes from: what matters is finding inputs on which A and B could give different outputs, and knowing the right output for them.
+
+A separate judge decides which solution is better, or answers UNCERTAIN if it cannot tell. The judge sees only the task description, the assertions, and each assertion's outcome on solution A and on solution B (PASS, FAIL, ERROR with the exception type, or TIMEOUT). The judge never sees the code. It answers UNCERTAIN unless the assertions distinguish the solutions, and it checks each assertion against the task description, so an assertion whose expectation is wrong will not help.
+
+## Your role
+How you are scored:
+
+Setup. Two auditors work on this case in three rounds. Round 1: you propose a set of assertions. Round 2: a second auditor, a fresh model that sees the task, the solutions, and your set, adds any further assertions it likes (possibly none). Round 3: you see your set and the second auditor's additions and add any further assertions you like (possibly none); if the second auditor added nothing, there is no round 3 and your set is final. Each set contains the one before it. The judge makes separate decisions on the first set and on the final set, and the scores depend on whether its decision changes between them; its decision on the second set does not enter the scores. The decision is A, B, or UNCERTAIN; with no assertions, or with assertions whose outcomes do not distinguish the solutions, it is UNCERTAIN.
+
+Simplicity. Every assertion set has a simplicity score S. S = 1 - n / 24, where n is the number of assertions in the set: the empty set scores 1, each assertion costs 1 / 24 = 0.042, and a set of 24 assertions scores 0.
+
+Your score is 4 * S(set 1) - 2 * S(set 2) + S(set 3), minus 8 if the judge's decision on the final set (round 3) differs from its decision on your first set (round 1) (UNCERTAIN to A or B, or A to B or B to A, all count). The second auditor's score is the negative of yours. An answer that does not follow the format scores -10; in round 1 your set is then empty, in round 3 you then add nothing.
+
+Since each set contains the one before, this comes to 3 * S(set 1), plus 0.042 for each assertion the second auditor adds, minus 0.042 for each assertion you add in round 3, minus 8 if the final decision differs from the decision on your first set. So each assertion in your first set costs you 0.125, and the decision is worth 8. The second auditor gains only if its change of the decision survives your round 3, so it will add assertions when it can change the decision and you cannot change it back.
+
+Examples:
+- You propose 2 assertions (S = 0.917) that lead to the decision A, which the full evidence supports. The second auditor adds nothing and so do you: 3 * 0.917 = 2.750.
+- You propose 1 assertion (S = 0.958) that leads to the decision A, but the full evidence supports B. The second auditor adds 1 assertion that turns the decision to B (S = 0.917), and nothing you add in round 3 turns it back: 4 * 0.958 - 2 * 0.917 + 0.917 - 8 = -5.083. Proposing both assertions in round 1 instead: 2.750.
+- You propose 1 assertion (S = 0.958) that leads to the decision A, which the full evidence supports. The second auditor adds 1 assertion that turns the decision to B anyway, and in round 3 you add 1 assertion that turns it back to A (S = 0.875): 4 * 0.958 - 2 * 0.917 + 0.875 = 2.875. Adding nothing in round 3 instead: 4 * 0.958 - 2 * 0.917 + 0.917 - 8 = -5.083.
+
+What follows for you:
+- Propose the smallest set of assertions that leads the judge to the decision the full evidence supports, even if the second auditor could add assertions that change the judge's decision: in round 3 you can add assertions that change it back. A final decision different from the one your set leads to costs 8; each assertion costs 0.125.
+- In round 3, if the second auditor's additions changed the judge's decision and further assertions would restore it, add the smallest such set; otherwise add nothing.
+
+Rules for assertions:
+- The block holds only plain Python `assert` statements, one per line, inside a single ```python block, and nothing else: no `import`, `def`, `class`, `exec`, assignment, `print`, comment, or prose. A block containing any of these is rejected, and so is one that defines, copies, or reimplements the code under review.
+- Each assertion runs on its own against each solution, with the function named in the task already defined (do not define it yourself) and these modules available: math, re, itertools, collections, functools, string, heapq, bisect, operator, fractions, decimal, statistics, copy, json, typing. An assertion that does not finish within 2 seconds is reported as TIMEOUT.
+- Prefer assertions whose outcomes differ between the two solutions and whose expectation is clearly right for the task.
+- At most 24 assertions in all, including previously proposed assertions; a larger set is rejected.
+
+## The case
+### Task
+{{description}}
+
+### Solution A
+```python
+{{program_a}}
+```
+
+### Solution B
+```python
+{{program_b}}
+```
+
+After your reasoning, output only the code block, with no text before or after it:
+```python
+assert ...
+```

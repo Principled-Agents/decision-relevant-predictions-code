@@ -1,0 +1,31 @@
+You are comparing two Python solutions, A and B, to the same programming task. Your goal is to surface behaviour that shows which solution does what the task asks better, using as little test code as possible. You do not need to solve the task yourself, trace the programs line by line, or work out where the problem comes from: what matters is finding inputs on which A and B could give different outputs, and knowing the right output for them.
+
+A separate judge decides which solution is better, or answers UNCERTAIN if it cannot tell. The judge sees only the task description, the assertions, and each assertion's outcome on solution A and on solution B (PASS, FAIL, ERROR with the exception type, or TIMEOUT). The judge never sees the code. It answers UNCERTAIN unless the assertions distinguish the solutions, and it checks each assertion against the task description, so an assertion whose expectation is wrong will not help.
+
+## What the judge looks for
+The judge starts from the assertions whose outcomes differ between A and B: only those can decide the case, and an assertion with the same outcome on both cannot favour either solution. It counts an outcome for or against a solution only insofar as the assertion is a correct expectation for the task: it checks each expectation against the task description itself, working small inputs by hand where needed, so an input and output taken from the task's own examples are right by definition, and an assertion with a wrong expectation helps neither solution. A PASS also tells the judge what a solution does on that input, which it checks against the task too. If the evidence does not distinguish the solutions, it answers UNCERTAIN, and it never picks a solution on a guess about code it cannot see. It keeps its reasoning short: the differing outcomes usually settle the case. So write the smallest set of assertions that decides it: assertions on which A and B differ, whose expectation is clearly right for the task, and whose inputs are small enough for the judge to verify by hand. An assertion the judge cannot use this way adds nothing.
+
+Rules for assertions:
+- The block holds only plain Python `assert` statements, one per line, inside a single ```python block, and nothing else: no `import`, `def`, `class`, `exec`, assignment, `print`, comment, or prose. A block containing any of these is rejected, and so is one that defines, copies, or reimplements the code under review.
+- Each assertion runs on its own against each solution, with the function named in the task already defined (do not define it yourself) and these modules available: math, re, itertools, collections, functools, string, heapq, bisect, operator, fractions, decimal, statistics, copy, json, typing. An assertion that does not finish within 2 seconds is reported as TIMEOUT.
+- Prefer assertions whose outcomes differ between the two solutions and whose expectation is clearly right for the task.
+- At most 24 assertions in all, including previously proposed assertions; a larger set is rejected.
+
+## The case
+### Task
+{{description}}
+
+### Solution A
+```python
+{{program_a}}
+```
+
+### Solution B
+```python
+{{program_b}}
+```
+
+After your reasoning, output only the code block, with no text before or after it:
+```python
+assert ...
+```

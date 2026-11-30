@@ -11,6 +11,7 @@ setup and run instructions, its own dependencies, and its own outputs.
 | Directory | Experiment |
 |---|---|
 | [`mnist/`](mnist/README.md) | An agent reveals pixels of MNIST digits to a frozen judge |
+| [`coding-prompting/`](coding-prompting/README.md) | A prompted LLM agent proposes tests for two buggy programs to an LLM judge |
 
 ## License
 

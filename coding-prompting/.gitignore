@@ -1,0 +1,7 @@
+# outputs of the coding experiments
+/runs/
+/paper/
+# written by the dataset scripts
+/data/evalplus/samples/
+/data/evalplus/HumanEvalPlus-v0.1.10.expected.jsonl
+/data/labels/cache_*/

@@ -1,0 +1,22 @@
+# Figure 4: ChatGPT Sol 6 writes the assertions, Luna 6 judges, both through the Codex CLI
+# (a ChatGPT login). The Codex CLI takes no output-token cap: an answer longer than
+# max_tokens counts as cut off. Only Figure 4's 200 pairs are played (data/run_order.json),
+# under their game ids in each split's run order.
+agent:
+  model: gpt-6-sol
+  transport: codex
+  effort: medium
+  max_tokens: 16000
+  concurrency: 2
+  max_retries: 0
+judge:
+  model: gpt-6-luna
+  transport: codex
+  effort: medium
+  max_tokens: 16000
+  concurrency: 2
+  max_retries: 0
+games:
+  eval: 114
+  train: 101
+only: figure4

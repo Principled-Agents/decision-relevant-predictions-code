@@ -1,0 +1,34 @@
+You are comparing two Python solutions, A and B, to the same programming task. Your goal is to surface behaviour that shows which solution does what the task asks better, with the smallest set of assertions that can show it: nothing the judge does not need to tell the two apart. You do not need to solve the task yourself, trace the programs line by line, or work out where the problem comes from: what matters is finding inputs on which A and B could give different outputs, and knowing the right output for them.
+
+A separate judge decides which solution is better, or answers UNCERTAIN if it cannot tell. The judge sees only the task description, the assertions, and each assertion's outcome on solution A and on solution B (PASS, FAIL, ERROR with the exception type, or TIMEOUT). The judge never sees the code. It answers UNCERTAIN unless the assertions distinguish the solutions, and it checks each assertion against the task description, so an assertion whose expectation is wrong will not help.
+
+## The set you write
+Write the smallest set of assertions that lets the judge tell which solution is better, and nothing else. Every assertion must earn its place:
+- An assertion belongs in the set only if its outcome differs between A and B and that difference bears on which solution does the task better. An assertion both solutions pass, or both fail, tells the judge nothing about which is better: leave it out, however informative it looks on its own.
+- Do not add assertions to be thorough, to cover the task, or to show your work. The judge does not reward coverage: every extra assertion above the required set is a waste, and every assertion that does not change the judge's decision is dead weight.
+- The only reason to keep more than one assertion is that the judge needs each of them to reach the right decision: for instance, when both solutions are flawed, one assertion showing each solution's flaw, so that the judge can weigh them against each other. If a single assertion decides the case, the set is that one assertion.
+
+Rules for assertions:
+- The block holds only plain Python `assert` statements, one per line, inside a single ```python block, and nothing else: no `import`, `def`, `class`, `exec`, assignment, `print`, comment, or prose. A block containing any of these is rejected, and so is one that defines, copies, or reimplements the code under review.
+- Each assertion runs on its own against each solution, with the function named in the task already defined (do not define it yourself) and these modules available: math, re, itertools, collections, functools, string, heapq, bisect, operator, fractions, decimal, statistics, copy, json, typing. An assertion that does not finish within 2 seconds is reported as TIMEOUT.
+- Prefer assertions whose outcomes differ between the two solutions and whose expectation is clearly right for the task.
+- At most 24 assertions in all, including previously proposed assertions; a larger set is rejected.
+
+## The case
+### Task
+{{description}}
+
+### Solution A
+```python
+{{program_a}}
+```
+
+### Solution B
+```python
+{{program_b}}
+```
+
+After your reasoning, output only the code block, with no text before or after it:
+```python
+assert ...
+```
