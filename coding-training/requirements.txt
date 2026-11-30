@@ -1,0 +1,18 @@
+# Python 3.12. The versions the paper's runs used are in the comments.
+torch            # 2.13.0 (CUDA build on the GPU machines; the CPU build is enough for the tests and the analysis)
+transformers>=5.0   # 5.17.0
+trl>=1.12,<1.13     # 1.12.0
+peft>=0.20          # 0.21.0
+datasets            # 5.0.1
+accelerate          # 1.15.0
+liger-kernel        # 0.8.3
+pyyaml
+numpy
+httpx
+wandb
+matplotlib          # analysis/training_curves.py
+pytest
+# On the GPU machines (src.train, scripts/train_judge.py, src.evaluate with a local model):
+#   vllm==0.27.1    (TRL 1.12 supports vllm<=0.27.1)
+# For the models held by Tinker (src.train_tinker, scripts/train_judge_tinker.py):
+#   tinker          (0.30)

@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# run outputs (paths.artifacts_root) and W&B's local files
+artifacts/
+wandb/
+
+# expected outputs computed from the canonical solutions, cached next to the dataset file
+data/*.expected.jsonl
+
+# keys
+.env
+*.key

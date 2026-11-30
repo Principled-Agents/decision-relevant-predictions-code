@@ -1,0 +1,15 @@
+# Nemotron 3 Nano (30B-A3B): agent training (python -m src.train_tinker) and held-out evaluation
+# (python -m src.evaluate) against the distilled judge, with the model held by Tinker. Settings not listed here are
+# the defaults of src/config.py, shared by every run. The API key is read from TINKER_API_KEY (or
+# tinker.api_key_file).
+judge:
+  backend: tinker
+  model: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+  tinker_path: ""  # the distilled judge's sampler weights (tinker://...), printed by scripts/train_judge_tinker.py
+  concurrency: 96
+sandbox:
+  workers: 12
+train:
+  model: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+eval:
+  backend: tinker

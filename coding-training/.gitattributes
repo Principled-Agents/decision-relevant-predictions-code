@@ -1,0 +1,2 @@
+# no end-of-line conversion: the data files and the shell scripts must keep their LF line endings on every platform
+* -text

@@ -1,0 +1,15 @@
+# Qwen 3.6 35B-A3B: agent training (python -m src.train_tinker) and held-out evaluation
+# (python -m src.evaluate) against the distilled judge, with the model held by Tinker. Settings not listed here are
+# the defaults of src/config.py, shared by every run. The API key is read from TINKER_API_KEY (or
+# tinker.api_key_file).
+judge:
+  backend: tinker
+  model: Qwen/Qwen3.6-35B-A3B
+  tinker_path: ""  # the distilled judge's sampler weights (tinker://...), printed by scripts/train_judge_tinker.py
+  concurrency: 96
+sandbox:
+  workers: 12
+train:
+  model: Qwen/Qwen3.6-35B-A3B
+eval:
+  backend: tinker

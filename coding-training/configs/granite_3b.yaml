@@ -1,0 +1,26 @@
+# Granite 4.2 3B: agent training (python -m src.train) and held-out evaluation (python -m src.evaluate) against
+# the distilled judge, on local GPUs. Settings not listed here are the defaults of src/config.py, shared by every
+# run.
+# One GPU: the trainer, its colocated vLLM policy engine (40% of the card), and the judge server (25%, asleep
+# during updates).
+judge:
+  backend: openai
+  base_url: http://localhost:8101/v1
+  model: ibm-granite/granite-4.2-3b
+  served_model: judge-lora  # the distilled judge's adapter, as scripts/serve_judge.sh serves it (LORA=judge-lora=<dir>)
+  chat_template_kwargs: {low_effort: true}
+  concurrency: 64
+  sleep_during_update: true
+agent:
+  chat_template_kwargs: {low_effort: true}
+mechanism:
+  max_turns: 8  # the training games' turn cap; the evaluation games stop after eval.max_turns (5)
+sandbox:
+  workers: 14
+train:
+  model: ibm-granite/granite-4.2-3b
+  vllm_mode: colocate
+  vllm_gpu_memory_utilization: 0.4
+  vllm_max_num_seqs: 64
+eval:
+  backend: vllm
